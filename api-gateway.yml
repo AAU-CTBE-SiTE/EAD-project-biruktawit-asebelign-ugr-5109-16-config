@@ -1,0 +1,10 @@
+spring:
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+            - id: identity-service
+              uri: lb://identity-service
+              predicates:
+                - Path=/api/v1/auth/**,/api/v1/students/**,/api/v1/coordinators/**,/api/v1/universities/**,/api/v1/companies/**,/api/v1/admin/**
